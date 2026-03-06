@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marks Prediction</title>
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+.container{
+background:white;
+padding:30px;
+width:400px;
+margin:auto;
+border-radius:10px;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:80%;
+}
+
+button{
+padding:10px;
+background:blue;
+color:white;
+border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Marks Prediction</h2>
+
+<form action="/predict" method="post">
+
+<input type="text" name="hours" placeholder="Study Hours"><br>
+
+<input type="text" name="sleep" placeholder="Sleep Hours"><br>
+
+<input type="text" name="attendance" placeholder="Attendance"><br>
+
+<button type="submit">Predict Marks</button>
+
+</form>
+
+{% if prediction %}
+<h3>Predicted Marks: {{prediction}}</h3>
+{% endif %}
+
+</div>
+
+</body>
+</html>
